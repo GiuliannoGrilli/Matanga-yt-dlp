@@ -33,7 +33,7 @@ ESTILO_MENU = """
 """
 
 class Senales(QObject):
-    descarga_finalizada = pyqtSignal()
+    descarga_finalizada = pyqtSignal()  # type: ignore[call-arg]
 
 class CustomButton(QPushButton):
     def __init__(self, text, is_toggle=True):
@@ -92,7 +92,9 @@ class BarraSpotlight(QWidget):
 
     def centrar_en_pantalla(self):
         geo = self.frameGeometry()
-        geo.moveCenter(self.screen().availableGeometry().center())
+        pantalla = self.screen()
+        if pantalla is not None:
+            geo.moveCenter(pantalla.availableGeometry().center())
         self.move(geo.topLeft())
 
     def crear_interfaz(self):
@@ -161,7 +163,8 @@ class BarraSpotlight(QWidget):
         self.menu_mas.setStyleSheet(ESTILO_MENU)
         for res in RESOLUCIONES_EXTRA:
             accion = self.menu_mas.addAction(f"{res}p")
-            accion.triggered.connect(lambda checked, r=res: self.set_resolucion(r))
+            if accion is not None:
+                accion.triggered.connect(lambda _checked, r=res: self.set_resolucion(r))
         self.btn_mas.setMenu(self.menu_mas)
         layout_opciones.addWidget(self.btn_mas)
 
