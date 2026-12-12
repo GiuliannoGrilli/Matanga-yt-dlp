@@ -9,7 +9,7 @@
 ╚═╝     ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝
 ```
 
-### Lo que anda tirado por ahí es de quien lo agarra.
+### Lo que anda tirado por ahí, es de quien lo agarra.
 
 Descargador de YouTube para macOS: una CLI con personalidad y una app de escritorio, ambas sobre **yt-dlp**.
 
@@ -25,9 +25,9 @@ Descargador de YouTube para macOS: una CLI con personalidad y una app de escrito
 ## Características
 
 - **Video hasta 4K**: elegís la resolución y Matanga baja la mejor disponible que no la supere (por ejemplo, si pedís 1080p y el video llega a 720p, baja 720p).
-- **Solo audio en MP3** a 192 kbps.
-- **Recorte de fragmentos**: descargá solo un tramo (`--inicio 0:45 --fin 1:39`) sin bajar el video entero.
-- **Modo interactivo**: escribís `matanga` y te va preguntando todo, con las resoluciones reales del video.
+- **"Solo audio" en MP3** a 192 kbps, en caso de que no quieras el video.
+- **Recorte de fragmentos**: descargá sólo un tramo (`--inicio 0:45 --fin 1:39`) sin bajar el video entero.
+- **Modo interactivo**: escribís `matanga` y te va preguntando todo, con las resoluciones reales disponibles del video.
 - **Modo directo**: pasás todo por argumentos, ideal para scripts y alias.
 - **Notificaciones nativas de macOS** al empezar, terminar o fallar una descarga.
 - **Quita la cuarentena** (`xattr -c`) del archivo descargado para que abra sin avisos.
@@ -37,7 +37,7 @@ Descargador de YouTube para macOS: una CLI con personalidad y una app de escrito
 
 | Requisito | Para qué |
 | --- | --- |
-| macOS | Notificaciones y empaquetado de la app |
+| macOS (Windows fácilmente implementable) | Notificaciones y empaquetado de la app |
 | Python 3.13 | Entorno de ejecución |
 | [`ffmpeg`](https://ffmpeg.org) | Unir video y audio, extraer MP3 y recortar |
 | Firefox con sesión iniciada en YouTube | Matanga lee las cookies de Firefox para evitar bloqueos y límites de calidad |
@@ -83,16 +83,16 @@ Muestra el banner y te pregunta el link, la resolución (con las disponibles par
 ### Modo directo
 
 ```bash
-matanga <link> [resolución] [--audio] [--inicio 0:45 --fin 1:39]
+matanga <"link entre comillas">  [resolución] [--audio] [--inicio 0:45 --fin 1:39]
 ```
 
 | Argumento | Descripción | Por defecto |
 | --- | --- | --- |
 | `link` | URL del video de YouTube | — |
-| `resolución` | Altura deseada: `480`, `720`, `1080`, `1440`, `2160` | `1080` |
+| `resolución` | La deseada: `480`, `720`, `1080`, `1440`, `2160` | `1080` |
 | `--audio` | Descargar solo el audio en MP3 | desactivado |
 | `--inicio` | Inicio del fragmento (`mm:ss` o `hh:mm:ss`) | — |
-| `--fin` | Fin del fragmento | — |
+| `--fin` | Fin del fragmento (`mm:ss` o `hh:mm:ss`) | — |
 
 **Ejemplos**
 
@@ -107,11 +107,11 @@ Los archivos se guardan en el **Escritorio**. El nombre del video incluye la res
 
 ### Solo audio (MP3)
 
-Si solo te interesa el sonido, agregá `--audio` al comando. Matanga extrae la mejor pista de audio disponible y la convierte a **MP3 a 192 kbps** (necesita `ffmpeg`). La resolución no aplica en este modo.
+Si sólo te interesa el sonido, agregá `--audio` al comando. Matanga extrae la mejor pista de audio disponible y la convierte a **MP3 a 192 kbps** (necesita `ffmpeg`). La resolución no aplica en este modo.
 
 ```bash
-matanga https://youtu.be/XXXXXXXXXXX --audio
-matanga https://youtu.be/XXXXXXXXXXX --audio --inicio 0:45 --fin 1:39   # solo un tramo del audio
+matanga "https://youtu.be/XXXXXXXXXXX" --audio
+matanga "https://youtu.be/XXXXXXXXXXX" --audio --inicio 0:45 --fin 1:39   # solo un tramo del audio
 ```
 
 El archivo se guarda en el Escritorio con el sufijo `_audio`, por ejemplo `Titulo_audio.mp3`. El modo interactivo no pregunta por esto, así que para audio se usa siempre este flag.
