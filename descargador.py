@@ -50,7 +50,7 @@ def obtener_formatos_video(url: str) -> list[int]:
         print(f"Error al obtener formatos: {e}")
         return []
 
-def descargar_video(url, resolucion=1080, inicio=None, fin=None, solo_audio=False):
+def descargar_video(url, resolucion=1080, inicio=None, fin=None, solo_audio=False, silencioso=False):
     ruta_destino = os.path.expanduser('~/Desktop/')
     
     notificar_mac(f"Iniciando descarga...", "SpotDark")
@@ -61,6 +61,9 @@ def descargar_video(url, resolucion=1080, inicio=None, fin=None, solo_audio=Fals
         'remote_components': ['ejs:github'],
         'noplaylist': True,
     }
+    if silencioso:
+        # Sin la barra de progreso de yt-dlp (la CLI muestra su propia animacion de espera)
+        opciones.update({'quiet': True, 'noprogress': True})
 
     if solo_audio:
         opciones.update({
@@ -113,7 +116,7 @@ def descargar_video(url, resolucion=1080, inicio=None, fin=None, solo_audio=Fals
         if sys.platform == 'darwin':
             print("Ejecutando limpieza de cuarentena...")
             subprocess.run(['xattr', '-c', archivo_final], check=False)
-            
+
             nombre_corto = os.path.basename(archivo_final)
             notificar_mac(f"¡Listo! {nombre_corto} guardado en Descargas.", "SpotDark")
         
