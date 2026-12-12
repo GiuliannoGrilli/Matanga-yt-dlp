@@ -49,7 +49,7 @@ brew install ffmpeg
 ## Instalación
 
 ```bash
-git clone https://github.com/GiuliannoGrilli/Matanga.git ~/Matanga
+git clone https://github.com/GiuliannoGrilli/Matanga-yt-dlp.git ~/Matanga
 cd ~/Matanga
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
